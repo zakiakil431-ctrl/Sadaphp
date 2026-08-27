@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>Device Control Dashboard</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#030403;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+button,input,select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.hidden{
+  display:none!important;
+}
+
+/* LOGIN */
+#loginPage{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:
+    radial-gradient(circle at top,#073d12,#030403 55%);
+}
+
+.login{
+  width:100%;
+  max-width:390px;
+  padding:28px;
+  border:2px solid #21ff39;
+  border-radius:25px;
+  background:#050805;
+  box-shadow:0 0 30px #0b7218;
+}
+
+.logo{
+  text-align:center;
+  color:#39ff14;
+  font-size:26px;
+  font-weight:bold;
+  margin-bottom:8px;
+  text-shadow:0 0 15px #39ff14;
+}
+
+.subtitle{
+  text-align:center;
+  color:#888;
+  margin-bottom:25px;
+}
+
+.input{
+  width:100%;
+  padding:14px;
+  margin:7px 0;
+  border-radius:12px;
+  border:1px solid #282828;
+  outline:none;
+  background:#111;
+  color:#fff;
+}
+
+.input:focus{
+  border-color:#39ff14;
+}
+
+.btn{
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  border:1px solid #39ff14;
+  background:#071007;
+  color:#39ff14;
+  font-weight:bold;
+  margin-top:8px;
+}
+
+.error{
+  color:#ff3154;
+  text-align:center;
+  min-height:20px;
+}
+
+/* APP */
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  padding:15px;
+  background:#030403ee;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #21ff39;
+}
+
+.header-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.menu{
+  font-size:25px;
+  color:#39ff14;
+}
+
+.header-title{
+  text-align:center;
+}
+
+.header-title b{
+  color:#39ff14;
+  font-size:20px;
+}
+
+.header-title small{
+  display:block;
+  color:#777;
+  margin-top:3px;
+}
+
+.container{
+  width:100%;
+  max-width:850px;
+  margin:auto;
+  padding:15px 14px 90px;
+}
+
+.section-title{
+  margin:22px 0 12px;
+  text-align:center;
+  color:#39ff14;
+  font-weight:bold;
+  font-size:19px;
+  text-shadow:0 0 9px #39ff14;
+}
+
+.section-title.blue{
+  color:#00d9ff;
+  text-shadow:0 0 9px #00d9ff;
+}
+
+.panel{
+  border:1.5px solid #29ff36;
+  border-radius:23px;
+  background:#020202;
+  padding:16px;
+  box-shadow:0 0 14px #092b0c;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+@media(max-width:600px){
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+.card{
+  min-height:120px;
+  border-radius:19px;
+  background:#111;
+  border:1px solid #242424;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  text-align:center;
+  transition:.2s;
+}
+
+.card:active{
+  transform:scale(.97);
+}
+
+.card:hover{
+  border-color:#39ff14;
+  box-shadow:0 0 12px #103d14;
+}
+
+.icon{
+  font-size:32px;
+  margin-bottom:9px;
+}
+
+.card-title{
+  font-weight:bold;
+  font-size:14px;
+}
+
+.card button{
+  margin-top:10px;
+  padding:7px 13px;
+  background:#080808;
+  color:#39ff14;
+  border:1px solid #39ff14;
+  border-radius:8px;
+}
+
+.red{
+  color:#ff3154;
+}
+
+.green{
+  color:#39ff14;
+}
+
+.cyan{
+  color:#00d9ff;
+}
+
+.yellow{
+  color:#ffe600;
+}
+
+/* BIG FEATURE */
+.feature{
+  padding:17px;
+  border:1px solid #242424;
+  border-radius:18px;
+  background:#101010;
+  margin-bottom:12px;
+}
+
+.feature-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.feature-title{
+  font-size:17px;
+  font-weight:bold;
+}
+
+.feature small{
+  color:#777;
+}
+
+.action{
+  color:#39ff14;
+  background:#071007;
+  border:1px solid #39ff14;
+  border-radius:8px;
+  padding:8px 12px;
+}
+
+/* SWITCH */
+.switch{
+  position:relative;
+  width:52px;
+  height:28px;
+}
+
+.switch input{
+  opacity:0;
+  width:0;
+  height:0;
+}
+
+.slider{
+  position:absolute;
+  inset:0;
+  background:#333;
+  border-radius:30px;
+}
+
+.slider:before{
+  content:"";
+  position:absolute;
+  width:22px;
+  height:22px;
+  left:3px;
+  top:3px;
+  background:#aaa;
+  border-radius:50%;
+  transition:.2s;
+}
+
+.switch input:checked + .slider{
+  background:#0c6817;
+}
+
+.switch input:checked + .slider:before{
+  transform:translateX(24px);
+  background:#39ff14;
+}
+
+/* VIDEO */
+.preview{
+  width:100%;
+  max-height:300px;
+  border-radius:16px;
+  background:#000;
+  display:block;
+  object-fit:cover;
+}
+
+video{
+  border:1px solid #222;
+}
+
+/* INFO */
+.info{
+  margin-top:12px;
+  padding:14px;
+  border:1px solid #222;
+  border-radius:15px;
+  background:#090909;
+  color:#aaa;
+  line-height:1.8;
+}
+
+.info b{
+  color:#39ff14;
+}
+
+/* ACCOUNT */
+.account{
+  padding:12px;
+  margin-top:9px;
+  border:1px solid #222;
+  border-radius:12px;
+  background:#0b0b0b;
+}
+
+/* BOTTOM NAV */
+.bottom{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  height:67px;
+  z-index:30;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  background:#050505f5;
+  border-top:1px solid #222;
+  backdrop-filter:blur(12px);
+}
+
+.nav{
+  text-align:center;
+  color:#777;
+  font-size:11px;
+}
+
+.nav b{
+  display:block;
+  color:#39ff14;
+  font-size:22px;
+}
+
+/* LOCK SCREEN DEMO */
+#lockScreen{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+}
+
+.lock-box{
+  width:90%;
+  max-width:380px;
+  text-align:center;
+}
+
+.lock-icon{
+  font-size:70px;
+  color:#39ff14;
+  text-shadow:0 0 25px #39ff14;
+}
+
+.lock-box h2{
+  color:#fff;
+}
+
+#toast{
+  position:fixed;
+  z-index:10000;
+  left:50%;
+  bottom:80px;
+  transform:translate(-50%,100px);
+  opacity:0;
+  background:#081008;
+  border:1px solid #39ff14;
+  color:#39ff14;
+  padding:12px 18px;
+  border-radius:12px;
+  transition:.3s;
+}
+
+#toast.show{
+  transform:translate(-50%,0);
+  opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<section id="loginPage">
+
+  <div class="login">
+
+    <div class="logo">⚡ CONNECT DEVICE</div>
+
+    <div class="subtitle">
+      Secure Device Dashboard
+    </div>
+
+    <input
+      id="username"
+      class="input"
+      placeholder="Username">
+
+    <input
+      id="password"
+      class="input"
+      type="password"
+      placeholder="Password">
+
+    <button class="btn" onclick="login()">
+      🔐 LOGIN
+    </button>
+
+    <div id="loginError" class="error"></div>
+
+    <small style="color:#555">
+      Demo lokal untuk perangkat sendiri.
+    </small>
+
+  </div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+<section id="app" class="hidden">
+
+<header>
+
+  <div class="header-row">
+
+    <div class="menu">☰</div>
+
+    <div class="header-title">
+      <b>CONNECT DEVICE</b>
+      <small id="userInfo">Developer</small>
+    </div>
+
+    <div class="menu">🔔</div>
+
+  </div>
+
+</header>
+
+
+<main class="container">
+
+<!-- DEVICE -->
+<div class="section-title">
+  DEVICE STATUS
+</div>
+
+<div class="panel">
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon green">🔋</div>
+      <div class="card-title">BATTERY</div>
+      <b id="battery">--</b>
+    </div>
+
+    <div class="card">
+      <div class="icon cyan">📱</div>
+      <div class="card-title">DEVICE</div>
+      <b id="device">--</b>
+    </div>
+
+    <div class="card">
+      <div class="icon green">🌐</div>
+      <div class="card-title">NETWORK</div>
+      <b id="network">--</b>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- FREE -->
+<div class="section-title">
+  --- ROLE FREE ---
+</div>
+
+<div class="panel">
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon green">🔦</div>
+      <div class="card-title">FLASH ON</div>
+      <button onclick="demo('Flash ON')">ON</button>
+    </div>
+
+    <div class="card">
+      <div class="icon red">🔦</div>
+      <div class="card-title">FLASH OFF</div>
+      <button onclick="demo('Flash OFF')">OFF</button>
+    </div>
+
+    <div class="card">
+      <div class="icon green">📍</div>
+      <div class="card-title">LOKASI</div>
+      <button onclick="locationPermission()">IZINKAN</button>
+    </div>
+
+    <div class="card">
+      <div class="icon green">🚨</div>
+      <div class="card-title">SOS ON</div>
+      <button onclick="demo('SOS ON')">ON</button>
+    </div>
+
+    <div class="card">
+      <div class="icon red">❌</div>
+      <div class="card-title">SOS OFF</div>
+      <button onclick="demo('SOS OFF')">OFF</button>
+    </div>
+
+    <div class="card">
+      <div class="icon green">🎯</div>
+      <div class="card-title">TRACKING</div>
+      <button onclick="locationPermission()">START</button>
+    </div>
+
+    <div class="card">
+      <div class="icon green">📳</div>
+      <div class="card-title">VIBRATE</div>
+      <button onclick="vibrate()">ON</button>
+    </div>
+
+    <div class="card">
+      <div class="icon red">❌</div>
+      <div class="card-title">VIBRATE OFF</div>
+      <button onclick="stopVibrate()">OFF</button>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- PREMIUM -->
+<div class="section-title blue">
+  --- ROLE PREMIUM ---
+</div>
+
+<div class="panel">
+
+  <div class="feature">
+
+    <div class="feature-row">
+
+      <div>
+        <div class="feature-title">
+          🛡️ PROTEKSI
+        </div>
+
+        <small id="protectStatus">
+          Proteksi OFF
+        </small>
+      </div>
+
+      <label class="switch">
+        <input
+          type="checkbox"
+          onchange="protection(this)">
+        <span class="slider"></span>
+      </label>
+
+    </div>
+
+  </div>
+
+
+  <div class="feature">
+
+    <div class="feature-row">
+
+      <div>
+        <div class="feature-title">
+          🔧 Apply Change Icon / Name
+        </div>
+
+        <small>Ubah tampilan dashboard</small>
+      </div>
+
+      <button class="action" onclick="changeName()">
+        UBAH
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon green">📷</div>
+      <div class="card-title">KAMERA DEPAN</div>
+      <button onclick="startCamera('user')">
+        START
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon green">📷</div>
+      <div class="card-title">KAMERA BELAKANG</div>
+      <button onclick="startCamera('environment')">
+        START
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon cyan">🎤</div>
+      <div class="card-title">MIC</div>
+      <button onclick="microphone()">
+        IZINKAN
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon cyan">🔔</div>
+      <div class="card-title">NOTIFIKASI</div>
+      <button onclick="notification()">
+        KIRIM
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon green">🔒</div>
+      <div class="card-title">LOCK DEVICE</div>
+      <button onclick="lockDevice()">
+        DEMO
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon cyan">📱</div>
+      <div class="card-title">DEVICE INFO</div>
+      <button onclick="deviceInfo()">
+        LIHAT
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- LIVE CAMERA -->
+<div class="section-title blue">
+  --- LIVE CAMERA ---
+</div>
+
+<div class="panel">
+
+  <video
+    id="camera"
+    class="preview"
+    autoplay
+    muted
+    playsinline>
+  </video>
+
+  <button
+    class="btn"
+    onclick="stopCamera()">
+    ⏹ STOP CAMERA
+  </button>
+
+</div>
+
+
+<!-- LOCATION -->
+<div class="section-title">
+  --- LOKASI ---
+</div>
+
+<div class="panel">
+
+  <div class="info">
+
+    <b>Latitude:</b>
+    <span id="lat">--</span>
+    <br>
+
+    <b>Longitude:</b>
+    <span id="lon">--</span>
+
+  </div>
+
+  <button
+    class="btn"
+    onclick="locationPermission()">
+    📍 IZINKAN LOKASI
+  </button>
+
+</div>
+
+
+<!-- ACCOUNT -->
+<div class="section-title">
+  --- ACCOUNT ---
+</div>
+
+<div class="panel">
+
+  <input
+    id="newUser"
+    class="input"
+    placeholder="Username">
+
+  <input
+    id="newPass"
+    class="input"
+    placeholder="Password">
+
+  <select id="role" class="input">
+    <option>Member</option>
+    <option>Admin</option>
+    <option>Owner</option>
+    <option>Developer</option>
+  </select>
+
+  <select id="duration" class="input">
+    <option>10 Menit</option>
+    <option>7 Hari</option>
+    <option>20 Hari</option>
+    <option>Permanen</option>
+  </select>
+
+  <button
+    class="btn"
+    onclick="addAccount()">
+    ➕ TAMBAH AKUN
+  </button>
+
+  <div id="accounts"></div>
+
+</div>
+
+
+<!-- SAFE DEMO FEATURES -->
+<div class="section-title">
+  --- FITUR DEMO ---
+</div>
+
+<div class="panel">
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon cyan">🖼️</div>
+      <div class="card-title">WALLPAPER</div>
+      <button onclick="wallpaper()">
+        PILIH
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon cyan">🎵</div>
+      <div class="card-title">PLAY AUDIO</div>
+      <button onclick="audioDemo()">
+        PLAY
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon cyan">💬</div>
+      <div class="card-title">CHAT</div>
+      <button onclick="chatDemo()">
+        BUKA
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon green">📳</div>
+      <div class="card-title">GETAR</div>
+      <button onclick="vibrate()">
+        TEST
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="info">
+
+  <b>Status:</b>
+  <span id="status">Dashboard aktif</span>
+  <br>
+
+  <b>Lokasi:</b>
+  <span id="locationStatus">Belum diizinkan</span>
+  <br>
+
+  <b>Kamera:</b>
+  <span id="cameraStatus">OFF</span>
+
+</div>
+
+</main>
+
+
+<!-- NAV -->
+<nav class="bottom">
+
+  <div class="nav">
+    <b>⌂</b>
+    Home
+  </div>
+
+  <div class="nav">
+    <b>📱</b>
+    Device
+  </div>
+
+  <div class="nav">
+    <b>＋</b>
+    Control
+  </div>
+
+  <div class="nav">
+    <b>⚙</b>
+    Settings
+  </div>
+
+</nav>
+
+</section>
+
+
+<!-- LOCK SCREEN SIMULASI -->
+<div id="lockScreen">
+
+  <div class="lock-box">
+
+    <div class="lock-icon">
+      🔒
+    </div>
+
+    <h2 id="lockTitle">
+      Device Terkunci
+    </h2>
+
+    <p style="color:#777">
+      Lock screen simulasi HTML.
+    </p>
+
+    <input
+      id="pin"
+      class="input"
+      type="password"
+      inputmode="numeric"
+      maxlength="6"
+      placeholder="PIN">
+
+    <button
+      class="btn"
+      onclick="unlock()">
+      🔓 UNLOCK
+    </button>
+
+    <p id="pinError" class="error"></p>
+
+  </div>
+
+</div>
+
+
+<div id="toast"></div>
+
+
+<script>
+
+/* LOGIN */
+const LOGIN_USER="zaxy98";
+const LOGIN_PASS="zacy dev";
+
+function login(){
+
+  const user=
+    document.getElementById("username").value;
+
+  const pass=
+    document.getElementById("password").value;
+
+  if(user===LOGIN_USER && pass===LOGIN_PASS){
+
+    document.getElementById("loginPage")
+      .classList.add("hidden");
+
+    document.getElementById("app")
+      .classList.remove("hidden");
+
+    document.getElementById("userInfo")
+      .textContent=
+      user+" • Developer";
+
+    init();
+
+  }else{
+
+    document.getElementById("loginError")
+      .textContent=
+      "Username atau password salah.";
+
+  }
+}
+
+
+/* INIT */
+function init(){
+
+  getBattery();
+  getNetwork();
+}
+
+
+/* BATTERY */
+async function getBattery(){
+
+  if(!navigator.getBattery){
+
+    document.getElementById("battery")
+      .textContent="N/A";
+
+    return;
+  }
+
+  const b=
+    await navigator.getBattery();
+
+  function update(){
+
+    document.getElementById("battery")
+      .textContent=
+      Math.round(b.level*100)+"%"+
+      (b.charging?" ⚡":"");
+
+  }
+
+  update();
+
+  b.addEventListener(
+    "levelchange",
+    update
+  );
+}
+
+
+/* NETWORK */
+function getNetwork(){
+
+  function update(){
+
+    document.getElementById("network")
+      .textContent=
+      navigator.onLine
+      ?"ONLINE"
+      :"OFFLINE";
+
+  }
+
+  update();
+
+  window.addEventListener(
+    "online",
+    update
+  );
+
+  window.addEventListener(
+    "offline",
+    update
+  );
+}
+
+
+/* DEMO */
+function demo(name){
+
+  document.getElementById("status")
+    .textContent=name+" • DEMO";
+
+  toast("✓ "+name+" aktif sebagai demo");
+}
+
+
+/* LOCATION */
+function locationPermission(){
+
+  if(!navigator.geolocation){
+
+    toast("Browser tidak mendukung lokasi.");
+    return;
+  }
+
+  toast("Meminta izin lokasi...");
+
+  navigator.geolocation.getCurrentPosition(
+
+    position=>{
+
+      const lat=
+        position.coords.latitude;
+
+      const lon=
+        position.coords.longitude;
+
+      document.getElementById("lat")
+        .textContent=lat.toFixed(6);
+
+      document.getElementById("lon")
+        .textContent=lon.toFixed(6);
+
+      document.getElementById("locationStatus")
+        .textContent="IZIN DIBERIKAN";
+
+      toast("✓ Lokasi berhasil diperoleh.");
+
+    },
+
+    ()=>{
+      toast("Izin lokasi ditolak.");
+    }
+
+  );
+}
+
+
+/* VIBRATE */
+function vibrate(){
+
+  if(navigator.vibrate)
+    navigator.vibrate([300,100,300]);
+
+  toast("📳 Getar dijalankan");
+}
+
+function stopVibrate(){
+
+  if(navigator.vibrate)
+    navigator.vibrate(0);
+
+  toast("Getar dihentikan");
+}
+
+
+/* PROTECTION */
+function protection(el){
+
+  document.getElementById("protectStatus")
+    .textContent=
+    el.checked
+    ?"Proteksi ON"
+    :"Proteksi OFF";
+
+  toast(
+    el.checked
+    ?"🛡️ Proteksi ON"
+    :"🛡️ Proteksi OFF"
+  );
+}
+
+
+/* CAMERA */
+let cameraStream=null;
+
+async function startCamera(mode){
+
+  stopCamera();
+
+  try{
+
+    cameraStream=
+      await navigator.mediaDevices
+      .getUserMedia({
+        video:{
+          facingMode:mode
+        },
+        audio:false
+      });
+
+    document.getElementById("camera")
+      .srcObject=cameraStream;
+
+    document.getElementById("cameraStatus")
+      .textContent=
+      mode==="user"
+      ?"DEPAN"
+      :"BELAKANG";
+
+    toast(
+      mode==="user"
+      ?"📷 Kamera depan aktif"
+      :"📷 Kamera belakang aktif"
+    );
+
+  }catch(error){
+
+    toast(
+      "Kamera tidak mendapat izin."
+    );
+
+  }
+}
+
+function stopCamera(){
+
+  if(cameraStream){
+
+    cameraStream
+      .getTracks()
+      .forEach(track=>track.stop());
+
+    cameraStream=null;
+  }
+
+  document.getElementById("camera")
+    .srcObject=null;
+
+  document.getElementById("cameraStatus")
+    .textContent="OFF";
+}
+
+
+/* MICROPHONE */
+async function microphone(){
+
+  try{
+
+    const stream=
+      await navigator.mediaDevices
+      .getUserMedia({
+        audio:true
+      });
+
+    toast("🎤 Mikrofon mendapat izin.");
+
+    setTimeout(()=>{
+      stream.getTracks()
+        .forEach(track=>track.stop());
+    },2000);
+
+  }catch{
+
+    toast("Izin mikrofon ditolak.");
+  }
+}
+
+
+/* NOTIFICATION */
+async function notification(){
+
+  if(!("Notification" in window)){
+
+    toast("Notifikasi tidak didukung.");
+    return;
+  }
+
+  let permission=
+    Notification.permission;
+
+  if(permission==="default"){
+
+    permission=
+      await Notification.requestPermission();
+  }
+
+  if(permission==="granted"){
+
+    new Notification(
+      "CONNECT DEVICE",
+      {
+        body:"Notifikasi demo berhasil."
+      }
+    );
+
+  }else{
+
+    toast("Notifikasi tidak diizinkan.");
+  }
+}
+
+
+/* DEVICE INFO */
+function deviceInfo(){
+
+  alert(
+    "Browser: "+navigator.userAgent+
+    "\nPlatform: "+navigator.platform+
+    "\nOnline: "+navigator.onLine
+  );
+}
+
+
+/* CHANGE NAME */
+function changeName(){
+
+  const name=
+    prompt(
+      "Nama dashboard:",
+      "CONNECT DEVICE"
+    );
+
+  if(name){
+
+    document.querySelector(
+      ".header-title b"
+    ).textContent=name;
+
+    toast("Nama berhasil diubah.");
+  }
+}
+
+
+/* LOCK SIMULASI */
+let lockPin="";
+
+function lockDevice(){
+
+  const name=
+    prompt(
+      "Nama perangkat:",
+      "My Device"
+    );
+
+  const pin=
+    prompt(
+      "Buat PIN simulasi 4-6 angka:"
+    );
+
+  if(!name ||
+     !/^\d{4,6}$/.test(pin)){
+
+    toast("Nama/PIN tidak valid.");
+    return;
+  }
+
+  lockPin=pin;
+
+  document.getElementById("lockTitle")
+    .textContent=name;
+
+  document.getElementById("pin")
+    .value="";
+
+  document.getElementById("pinError")
+    .textContent="";
+
+  document.getElementById("lockScreen")
+    .style.display="flex";
+}
+
+function unlock(){
+
+  const value=
+    document.getElementById("pin").value;
+
+  if(value===lockPin){
+
+    document.getElementById("lockScreen")
+      .style.display="none";
+
+    toast("🔓 Device demo terbuka.");
+
+  }else{
+
+    document.getElementById("pinError")
+      .textContent="PIN salah.";
+  }
+}
+
+
+/* ACCOUNT */
+function addAccount(){
+
+  const user=
+    document.getElementById("newUser")
+    .value.trim();
+
+  const pass=
+    document.getElementById("newPass")
+    .value;
+
+  const role=
+    document.getElementById("role")
+    .value;
+
+  const duration=
+    document.getElementById("duration")
+    .value;
+
+  if(!user || !pass){
+
+    toast("Username dan password wajib diisi.");
+    return;
+  }
+
+  const div=
+    document.createElement("div");
+
+  div.className="account";
+
+  div.innerHTML=
+    "👤 <b>"+escapeHTML(user)+
+    "</b><br>"+
+    "Role: <span class='green'>"+
+    escapeHTML(role)+
+    "</span><br>"+
+    "<small>Masa berlaku: "+
+    escapeHTML(duration)+
+    "</small>";
+
+  document.getElementById("accounts")
+    .appendChild(div);
+
+  document.getElementById("newUser")
+    .value="";
+
+  document.getElementById("newPass")
+    .value="";
+
+  toast("✓ Akun demo ditambahkan.");
+}
+
+
+/* WALLPAPER */
+function wallpaper(){
+
+  toast(
+    "🖼️ Wallpaper hanya simulasi dashboard."
+  );
+}
+
+
+/* AUDIO */
+function audioDemo(){
+
+  const audio=
+    new Audio();
+
+  audio.src=
+    "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=";
+
+  audio.play()
+    .catch(()=>{});
+
+  toast("🎵 Audio demo dijalankan.");
+}
+
+
+/* CHAT */
+function chatDemo(){
+
+  const message=
+    prompt("Tulis pesan:");
+
+  if(message)
+    toast("💬 Pesan demo: "+message);
+}
+
+
+/* TOAST */
+function toast(message){
+
+  const t=
+    document.getElementById("toast");
+
+  t.textContent=message;
+
+  t.classList.add("show");
+
+  setTimeout(()=>{
+    t.classList.remove("show");
+  },2500);
+}
+
+
+/* ESCAPE */
+function escapeHTML(text){
+
+  return String(text)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+</script>
+
+</body>
+</html>
